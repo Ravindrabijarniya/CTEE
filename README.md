@@ -1,52 +1,154 @@
-# Concurrent Task Execution Engine (CTEE)
+# 🚀 Concurrent Task Execution Engine (CTEE)
 
-A professional Java concurrency project demonstrating how modern backend systems execute, schedule, monitor, and manage asynchronous tasks using Java Multithreading and the Executor Framework.
+> A production-inspired Java concurrency engine demonstrating modern multithreaded backend architecture using the Executor Framework, Producer–Consumer pattern, BlockingQueue, runtime monitoring, retry mechanisms, and thread-safe metrics.
 
----
-
-# Project Overview
-
-Concurrent Task Execution Engine (CTEE) is a portfolio-quality backend application built to explore real-world concurrency patterns used in enterprise Java systems.
-
-Instead of being a simple multithreading demo, this project simulates a production-style task processing engine capable of executing hundreds of concurrent jobs while maintaining thread safety, monitoring execution, collecting metrics, and retrying failed tasks.
+![Java](https://img.shields.io/badge/Java-17-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-v1.0.0-blue)
+![Platform](https://img.shields.io/badge/Platform-Console-lightgrey)
 
 ---
 
-# Features
+# 📖 Overview
 
-- Thread Pool based task execution
-- Producer–Consumer architecture
-- BlockingQueue implementation
-- Configurable ThreadPoolExecutor
-- Custom ThreadFactory
+Concurrent Task Execution Engine (CTEE) is a portfolio-quality Java application that simulates how modern backend systems process asynchronous jobs.
+
+Instead of creating threads manually, tasks are submitted into a thread-safe queue and executed by a configurable thread pool while runtime metrics, logging, monitoring, and retry handling operate concurrently.
+
+The project was developed as the **Capstone Project of Module 45 – Java Multithreading** in my Java Mastery learning journey.
+
+---
+
+# ✨ Features
+
+## Task Processing
+
+- Submit asynchronous tasks
+- Thread-safe task queue
+- Configurable thread pool
+- Worker thread execution
 - Task lifecycle management
-- Retry mechanism
-- Thread-safe logging
-- Runtime metrics collection
-- Live monitoring dashboard
-- External configuration support
-- CSV/TXT report export support
-- Clean layered architecture
+- Retry failed tasks
 
 ---
 
-# Technologies
+## Concurrency
 
-- Java 17
-- Java Concurrency API
-- ThreadPoolExecutor
+- Producer–Consumer Pattern
 - BlockingQueue
-- Callable
-- AtomicInteger
-- LongAdder
-- ConcurrentHashMap
-- ScheduledExecutorService
+- ThreadPoolExecutor
+- Executor Framework
 - Custom ThreadFactory
-- Git
+- Callable Tasks
 
 ---
 
-# Project Structure
+## Monitoring
+
+- Running Tasks
+- Completed Tasks
+- Failed Tasks
+- Queue Size
+- Active Threads
+- Pool Size
+- Largest Pool Size
+- Throughput
+- Failure Rate
+
+---
+
+## Logging
+
+- Thread-safe logging
+- Log levels
+- Timestamp
+- Worker Thread Name
+- Success / Failure logs
+
+---
+
+## Configuration
+
+External configuration using:
+
+```
+engine.properties
+```
+
+Supports:
+
+- Thread Pool Size
+- Queue Capacity
+- Retry Count
+- Logging Level
+
+---
+
+# 🏗 Project Architecture
+
+```
+                +----------------------+
+                |     Application      |
+                +----------+-----------+
+                           |
+                           v
+                +----------------------+
+                |      Bootstrap       |
+                +----------+-----------+
+                           |
+       ---------------------------------------------
+       |                    |                      |
+       v                    v                      v
+ TaskService        ExecutionService      MonitoringService
+       |                    |                      |
+       v                    v                      v
+ BlockingQueue -----> ExecutorManager -----> Dashboard
+                            |
+                            v
+                    ThreadPoolExecutor
+                            |
+                            v
+                         Workers
+                            |
+                            v
+                     Execute Tasks
+```
+
+---
+
+# 🔄 Task Execution Flow
+
+```
+Client
+   │
+   ▼
+TaskService
+   │
+   ▼
+Blocking Queue
+   │
+   ▼
+Dispatcher Thread
+   │
+   ▼
+ExecutorManager
+   │
+   ▼
+ThreadPoolExecutor
+   │
+   ▼
+Worker Thread
+   │
+   ▼
+Task Execution
+   │
+   ▼
+Metrics + Logger
+```
+
+---
+
+# 📂 Project Structure
 
 ```
 src
@@ -68,132 +170,143 @@ src
 
 ---
 
-# Architecture
+# 🧠 Java Concurrency Concepts Demonstrated
 
-```
-Application
-      │
-      ▼
-Bootstrap
-      │
-      ▼
-TaskService
-      │
-      ▼
-BlockingTaskQueue
-      │
-      ▼
-ExecutionService
-      │
-      ▼
-ExecutorManager
-      │
-      ▼
-Worker Threads
-```
-
----
-
-# Task Flow
-
-```
-Client
-   │
-   ▼
-TaskService
-   │
-   ▼
-Blocking Queue
-   │
-   ▼
-Dispatcher Thread
-   │
-   ▼
-ThreadPoolExecutor
-   │
-   ▼
-Worker Thread
-   │
-   ▼
-Task Execution
-   │
-   ▼
-Metrics + Logger
-```
-
----
-
-# Concurrency Concepts Used
-
-- Producer Consumer Pattern
-- Thread Pool
-- Blocking Queue
+- Thread Lifecycle
+- Producer–Consumer Pattern
+- BlockingQueue
 - Executor Framework
+- ThreadPoolExecutor
 - Callable
-- ThreadFactory
-- Atomic Variables
+- Custom ThreadFactory
+- AtomicInteger
 - LongAdder
-- Concurrent Collections
+- ConcurrentHashMap
+- ScheduledExecutorService
 - Retry Strategy
-- Scheduled Monitoring
+- Thread-safe Metrics
+- Thread-safe Logging
 
 ---
 
-# Sample Dashboard
+# 📊 Sample Dashboard
 
 ```
 ==========================================
           CTEE ENGINE DASHBOARD
 ==========================================
 
-Running Tasks : 0
-Completed     : 94
-Failed        : 24
+Status          : CRITICAL
 
-Queue Size    : 0
-Active Threads: 0
-Pool Size     : 5
+Running Tasks   : 0
+Completed Tasks : 94
+Failed Tasks    : 24
 
-Throughput    : 2.08 tasks/sec
-Failure Rate  : 20.33%
+Queue Size      : 0
+Active Threads  : 0
+Pool Size       : 5
+Largest Pool    : 5
+
+Throughput      : 2.08 tasks/sec
+Failure Rate    : 20.33%
+
 ==========================================
 ```
 
 ---
 
-# Learning Objectives
+# 📸 Screenshots
 
-This project was developed as the capstone project for Java Multithreading (Module 45) to gain practical experience with:
+## Runtime Dashboard
 
-- Enterprise concurrency
-- Thread-safe design
-- Backend architecture
-- Performance monitoring
-- Production coding practices
+```
+Screenshot 2026-07-03 185448.png
+```
+
+## Worker Thread Execution
+
+```
+screenshots 2026-07-03 185534.png
+```
+
+
 
 ---
 
-# Future Improvements
+# 💼 Skills Demonstrated
 
-- Task Priorities
+- Java Multithreading
+- Concurrent Programming
+- Thread Pool Design
+- Backend Architecture
+- Thread-safe Programming
+- Runtime Monitoring
+- Logging
+- Configuration Management
+- Clean Code
+- Layered Architecture
+
+---
+
+# 🎯 Interview Topics Covered
+
+This project demonstrates practical knowledge of:
+
+- ExecutorService
+- ThreadPoolExecutor
+- Producer–Consumer Pattern
+- BlockingQueue
+- ThreadFactory
+- Thread Safety
+- Atomic Classes
+- LongAdder
+- Retry Strategies
+- Performance Monitoring
+- Backend System Design
+
+---
+
+# 🚀 Future Improvements
+
+- Task Priority Queue
 - Task Cancellation
+- CompletableFuture Support
 - REST API using Spring Boot
 - Database Persistence
-- Web Dashboard
 - Docker Support
-- Grafana / Prometheus Integration
+- Grafana Dashboard
+- Prometheus Metrics
 - Distributed Task Execution
+- Kafka Integration
 
 ---
 
-# License
+# 🛠 Technologies
+
+- Java 17
+- Java Concurrency API
+- Git
+- GitHub
+
+---
+
+# 📜 License
 
 MIT License
 
 ---
 
-# Author
+# 👨‍💻 Author
 
 **Ravindra Bijarniya**
 
 Java Backend Developer (Learning Journey)
+
+Currently mastering:
+
+- Java Core
+- Modern Java
+- Spring Boot
+- System Design
+- Microservices
+- DevOps
